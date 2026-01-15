@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Akshith 🎉</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 380px;
+  width: 92%;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+h1 { font-size: 2.1rem; }
+h2 { color: #ffd369; margin: 10px 0 15px; }
+
+.line {
+  opacity: 0;
+  margin-bottom: 12px;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.btn {
+  margin: 6px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  font-weight: bold;
+  background: #ffd369;
+  cursor: pointer;
+}
+
+.from {
+  margin-top: 15px;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.music-note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* 🎊 Confetti */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ⚽ Football animation */
+.football {
+  position: absolute;
+  font-size: 2rem;
+  bottom: 20px;
+  animation: bounce 3s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-150px) rotate(0deg); }
+  50% { transform: translateX(150px) rotate(360deg); }
+}
+
+/* 🎬 Final screen */
+#final {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #000, #111);
+  color: #ffd369;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#final h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="football">⚽</div>
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2>Akshith</h2>
+
+  <div class="line" style="animation-delay:1s">heeeeeeyyyy broskiiiiii 😄</div>
+  <div class="line" style="animation-delay:2s">Sorry I couldn’t send this right at 12 😅</div>
+  <div class="line" style="animation-delay:3s">It’s yoo birthday today and YOU gave us the party 🎂</div>
+  <div class="line" style="animation-delay:4s">Sorry for making you spend — real friend behaviour 🤍</div>
+  <div class="line" style="animation-delay:5s">
+    Still remember the day we met… you sat behind me and I asked
+    <br>“do you play football?” ⚽
+  </div>
+  <div class="line" style="animation-delay:6s">
+    We don’t talk that much nowadays, but I’ll make time for you ☺️
+  </div>
+  <div class="line" style="animation-delay:7s">
+    happppieee birthday broskiii 🎂😚
+  </div>
+  <div class="line" style="animation-delay:8s">
+    love you broskiii ( no gay 🙈 )
+  </div>
+
+  <button class="btn" onclick="celebrate()">🎊 Surprise</button>
+  <button class="btn" onclick="playMusic()">🎵 Play Music</button>
+
+  <div class="music-note">🎧 Take Me Back To The Night We Met</div>
+  <div class="from">— From Broskiii 😎</div>
+</div>
+
+<div id="final">
+  <h1>Real Ones Stay 🤍</h1>
+  <p>Happy Birthday Akshith 🎉</p>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+window.addEventListener("click", () => music.play(), { once: true });
+
+function playMusic() {
+  music.play();
+}
+
+function celebrate() {
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = ["#ffd369","#ff6f91","#6c63ff","#00f5d4"][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+
+  setTimeout(() => {
+    document.getElementById("final").style.display = "flex";
+  }, 9000);
+}
+</script>
+
+</body>
+</html>song.mp3
